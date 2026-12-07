@@ -7,12 +7,14 @@ import ProjectPanel, { ProjectPanelSkeleton } from './ProjectPanel'
 import ProjectNavDots from './subComponents/ProjectNavDots'
 import ProjectModal from './ProjectModal'
 import ImageLightbox from './ImageLightbox'
+import { useLanguage } from '../i18n/LanguageContext'
 import '../stylesheets/projectShowcaseS.sass'
 
 const SKELETON_COUNT = 3
 
 export default function ProjectShowcase() {
   const { projects, loading, error } = useProjects()
+  const { t } = useLanguage()
   const [selectedProject, setSelectedProject] = useState(null)
   const [lightbox, setLightbox] = useState(null) // { images, index, title } | null
   const wrapperRef = useRef(null)
@@ -33,13 +35,13 @@ export default function ProjectShowcase() {
     >
       <section id="project" className="project-section">
         <SectionHeader
-          title="My Projects"
-          subtitle="A selection of things I've built"
+          title={t('projects.title')}
+          subtitle={t('projects.subtitle')}
         />
 
         {error && (
           <p className="project-showcase__error">
-            Could not load projects. Check your Sanity configuration.
+            {t('projects.error')}
           </p>
         )}
 

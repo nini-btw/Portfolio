@@ -7,9 +7,11 @@ import 'swiper/css'
 import 'swiper/css/navigation'
 import 'swiper/css/pagination'
 import 'swiper/css/zoom'
+import { useLanguage } from '../i18n/LanguageContext'
 import '../stylesheets/imageLightboxS.sass'
 
 export default function ImageLightbox({ images, initialIndex = 0, title = '', onClose }) {
+  const { t } = useLanguage()
   useEffect(() => {
     document.body.style.overflow = 'hidden'
     return () => {
@@ -24,13 +26,13 @@ export default function ImageLightbox({ images, initialIndex = 0, title = '', on
       className="lightbox-backdrop"
       role="dialog"
       aria-modal="true"
-      aria-label={title ? `${title} images` : 'Image viewer'}
+      aria-label={title ? t('lightbox.titled', { title }) : t('lightbox.viewer')}
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
       transition={{ duration: 0.2 }}
     >
-      <button className="lightbox-close" onClick={onClose} aria-label="Close image viewer">
+      <button className="lightbox-close" onClick={onClose} aria-label={t('lightbox.close')}>
         ✕
       </button>
 
@@ -52,7 +54,7 @@ export default function ImageLightbox({ images, initialIndex = 0, title = '', on
             <div className="swiper-zoom-container">
               <img
                 src={url}
-                alt={title ? `${title} screenshot ${i + 1}` : `Screenshot ${i + 1}`}
+                alt={title ? t('modal.screenshotAlt', { title, n: i + 1 }) : t('lightbox.screenshot', { n: i + 1 })}
               />
             </div>
           </SwiperSlide>

@@ -13,6 +13,7 @@ import TwitterIcon from '@mui/icons-material/Twitter'
 import FacebookIcon from '@mui/icons-material/Facebook'
 import { SOCIAL_LINKS } from '../constants/social'
 import { PRIMARY_COLOR, PRIMARY_HOVER } from '../constants/theme'
+import { useLanguage } from '../i18n/LanguageContext'
 import '../stylesheets/contactS.sass'
 
 const SERVICE_ID = import.meta.env.VITE_EMAILJS_SERVICE_ID
@@ -20,6 +21,7 @@ const TEMPLATE_ID = import.meta.env.VITE_EMAILJS_TEMPLATE_ID
 const PUBLIC_KEY = import.meta.env.VITE_EMAILJS_PUBLIC_KEY
 
 export default function Contact() {
+  const { t } = useLanguage()
   const [formData, setFormData] = useState({ name: '', email: '', subject: '', message: '' })
   const [error, setError] = useState('')
   const [success, setSuccess] = useState(false)
@@ -33,12 +35,12 @@ export default function Contact() {
   function validateForm() {
     const { name, email, subject, message } = formData
     if (!name || !email || !subject || !message) {
-      setError('Please fill in all fields.')
+      setError(t('contact.errorRequired'))
       return false
     }
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
     if (!emailRegex.test(email)) {
-      setError('Please enter a valid email address.')
+      setError(t('contact.errorEmail'))
       return false
     }
     return true
@@ -55,7 +57,7 @@ export default function Contact() {
         setSending(false)
       })
       .catch(() => {
-        setError('Something went wrong. Please try again or email me directly.')
+        setError(t('contact.errorSend'))
         setSending(false)
       })
   }
@@ -63,14 +65,13 @@ export default function Contact() {
   return (
     <section id="contact" className="contact-section">
       <div className="container">
-        <SectionHeader title="Contact Me" subtitle="Let&apos;s work together" />
+        <SectionHeader title={t('contact.title')} subtitle={t('contact.subtitle')} />
         <div className="contact-card">
           <div className="contact-info">
             <div>
-              <h3 className="contact-info__heading">Get in touch</h3>
+              <h3 className="contact-info__heading">{t('contact.heading')}</h3>
               <p className="contact-info__lead">
-                Have a project in mind or just want to say hi? I&apos;m always open to
-                discussing new projects, creative ideas or opportunities.
+                {t('contact.lead')}
               </p>
             </div>
 
@@ -80,8 +81,8 @@ export default function Contact() {
                   <PhoneIcon sx={{ fontSize: 18 }} />
                 </span>
                 <div>
-                  <span className="contact-info__label">Phone</span>
-                  <span className="contact-info__value">06 68 87 77 82</span>
+                  <span className="contact-info__label">{t('contact.phone')}</span>
+                  <a className="contact-info__value" href="tel:+213540936851">+213 540 936 851</a>
                 </div>
               </div>
               <div className="contact-info__item">
@@ -89,7 +90,7 @@ export default function Contact() {
                   <EmailIcon sx={{ fontSize: 18 }} />
                 </span>
                 <div>
-                  <span className="contact-info__label">Email</span>
+                  <span className="contact-info__label">{t('contact.email')}</span>
                   <span className="contact-info__value">denidenimohammed@gmail.com</span>
                 </div>
               </div>
@@ -98,8 +99,8 @@ export default function Contact() {
                   <LocationOnIcon sx={{ fontSize: 18 }} />
                 </span>
                 <div>
-                  <span className="contact-info__label">Location</span>
-                  <span className="contact-info__value">Oran, Algeria</span>
+                  <span className="contact-info__label">{t('contact.location')}</span>
+                  <span className="contact-info__value">{t('contact.locationValue')}</span>
                 </div>
               </div>
             </div>
@@ -124,17 +125,17 @@ export default function Contact() {
             {success ? (
               <div className="contact-success">
                 <span className="contact-success__icon">✓</span>
-                <h4>Message sent!</h4>
-                <p>Thanks for reaching out. I&apos;ll get back to you soon.</p>
+                <h4>{t('contact.successTitle')}</h4>
+                <p>{t('contact.successText')}</p>
                 <button onClick={() => setSuccess(false)} className="contact-success__reset">
-                  Send another message
+                  {t('contact.again')}
                 </button>
               </div>
             ) : (
               <Box component="form" onSubmit={handleSubmit} noValidate>
                 <div className="contact-form__row">
                   <TextField
-                    label="Name"
+                    label={t('contact.name')}
                     name="name"
                     value={formData.name}
                     onChange={handleChange}
@@ -143,7 +144,7 @@ export default function Contact() {
                     required
                   />
                   <TextField
-                    label="Email"
+                    label={t('contact.email')}
                     name="email"
                     value={formData.email}
                     onChange={handleChange}
@@ -154,7 +155,7 @@ export default function Contact() {
                   />
                 </div>
                 <TextField
-                  label="Subject"
+                  label={t('contact.subject')}
                   name="subject"
                   value={formData.subject}
                   onChange={handleChange}
@@ -164,7 +165,7 @@ export default function Contact() {
                   sx={{ mb: 2 }}
                 />
                 <TextField
-                  label="Message"
+                  label={t('contact.message')}
                   name="message"
                   value={formData.message}
                   onChange={handleChange}
@@ -182,7 +183,7 @@ export default function Contact() {
                   fullWidth
                   sx={{ py: 1.5, backgroundColor: PRIMARY_COLOR, '&:hover': { backgroundColor: PRIMARY_HOVER } }}
                 >
-                  {sending ? 'Sending…' : 'Send message'}
+                  {sending ? t('contact.sending') : t('contact.send')}
                 </Button>
               </Box>
             )}

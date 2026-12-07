@@ -2,6 +2,14 @@ export default {
   name: 'project',
   title: 'Project',
   type: 'document',
+  fieldsets: [
+    {
+      name: 'french',
+      title: 'Français (FR)',
+      description: 'French versions shown when the site is switched to FR. Leave empty to fall back to English.',
+      options: { collapsible: true, collapsed: false },
+    },
+  ],
   fields: [
     {
       name: 'title',
@@ -26,7 +34,7 @@ export default {
       name: 'order',
       title: 'Display Order',
       type: 'number',
-      description: 'Controls display position (1 = first). Lower numbers show first.',
+      description: 'Controls display position. Higher numbers show first.',
       initialValue: async (_, {getClient}) => {
         const client = getClient({apiVersion: '2023-01-01'})
         const maxOrder = await client.fetch(`*[_type == "project"] | order(order desc)[0].order`)
@@ -81,6 +89,40 @@ export default {
       type: 'text',
       rows: 2,
       description: 'Measurable result if any. e.g. Used by 50+ users.',
+    },
+    {
+      name: 'shortDescription_fr',
+      title: 'Short Description (FR)',
+      type: 'text',
+      rows: 2,
+      fieldset: 'french',
+      validation: (Rule) => Rule.max(120),
+    },
+    {
+      name: 'problem_fr',
+      title: 'Problem it solved (FR)',
+      type: 'text',
+      rows: 3,
+      fieldset: 'french',
+    },
+    {
+      name: 'myRole_fr',
+      title: 'My Role (FR)',
+      type: 'string',
+      fieldset: 'french',
+    },
+    {
+      name: 'duration_fr',
+      title: 'Duration (FR)',
+      type: 'string',
+      fieldset: 'french',
+    },
+    {
+      name: 'outcome_fr',
+      title: 'Outcome / Result (FR)',
+      type: 'text',
+      rows: 2,
+      fieldset: 'french',
     },
     {
       name: 'techStack',

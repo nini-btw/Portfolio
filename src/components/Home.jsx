@@ -3,19 +3,21 @@ import GitHubIcon from "@mui/icons-material/GitHub";
 import LinkedInIcon from "@mui/icons-material/LinkedIn";
 import EmailIcon from "@mui/icons-material/Email";
 import { SOCIAL_LINKS } from "../constants/social";
+import { useLanguage } from "../i18n/LanguageContext";
 import "../stylesheets/homeS.sass";
 
 export default function Home() {
+  const { lang, t } = useLanguage();
   return (
     <section id="home" className="hero-section">
       <div className="container">
         <div className="hero-inner">
           <div className="hero-text">
             <span className="hero-label">
-              Full-Stack Developer · Oran, Algeria
+              {t("hero.label")}
             </span>
             <h1 className="hero-heading">
-              Hey, I&apos;m
+              {t("hero.greeting")}
               <br />
               <span className="hero-heading--name">
                 Mohammed
@@ -24,9 +26,7 @@ export default function Home() {
               </span>
             </h1>
             <p className="hero-sub">
-              I build fast, clean, full-stack web applications using the MERN
-              stack. I care about performance, good UX, and writing code
-              that&apos;s easy to maintain.
+              {t("hero.sub")}
             </p>
             <div className="hero-actions">
               <HashLink
@@ -34,14 +34,14 @@ export default function Home() {
                 to="/#contact"
                 className="hero-btn hero-btn--primary"
               >
-                Hire me
+                {t("hero.hire")}
               </HashLink>
               <a
-                href="/cv.pdf"
-                download
+                href={`/cv/cv-${lang}.pdf`}
+                download={`Denideni_Mohammed_CV_${lang.toUpperCase()}.pdf`}
                 className="hero-btn hero-btn--secondary"
               >
-                Download CV
+                {t("hero.cv")}
               </a>
             </div>
             <div className="hero-socials">
@@ -71,7 +71,7 @@ export default function Home() {
             <div className="hero-photo__frame">
               <img
                 src="/images/Profile.png"
-                alt="Mohammed Denideni — Full-Stack Developer"
+                alt={t("hero.photoAlt")}
                 className="hero-photo__img"
               />
             </div>

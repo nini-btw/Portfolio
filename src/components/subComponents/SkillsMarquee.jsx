@@ -1,30 +1,22 @@
 import { motion } from 'framer-motion'
 import { skills } from '../../data/skills'
+import { useLanguage } from '../../i18n/LanguageContext'
 import '../../stylesheets/subStyle/skillsMarquee.sass'
-
-const CATEGORY_LABELS = {
-  frontend: 'Frontend',
-  backend: 'Backend',
-  testing: 'Testing',
-  monitoring: 'Monitoring',
-  tools: 'Tooling',
-  design: 'Design',
-  ai: 'AI',
-}
 
 const CATEGORY_ORDER = ['frontend', 'backend', 'testing', 'monitoring', 'tools', 'design', 'ai']
 
-function groupByCategory() {
+function groupByCategory(t) {
   const groups = CATEGORY_ORDER.map((category) => ({
     category,
-    label: CATEGORY_LABELS[category],
+    label: t(`skillCategories.${category}`),
     items: skills.filter((s) => s.category === category),
   })).filter((group) => group.items.length > 0)
   return groups
 }
 
 export default function SkillsMarquee() {
-  const groups = groupByCategory()
+  const { t } = useLanguage()
+  const groups = groupByCategory(t)
 
   return (
     <motion.div

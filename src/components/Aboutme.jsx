@@ -6,14 +6,16 @@ import StatsRow from "./subComponents/StatsRow";
 import GithubContributions from "./subComponents/GithubContributions";
 import CvButton from "./subComponents/CvButton";
 import AboutFacts from "./subComponents/AboutFacts";
+import { useLanguage } from "../i18n/LanguageContext";
 
 function Aboutme() {
+  const { t } = useLanguage();
   return (
     <>
       <Container className="aboutme d-flex flex-column align-items-center">
         <SectionHeader
-          title="About Me"
-          subtitle="A passionate developer dedicated to creating innovative solutions."
+          title={t("about.title")}
+          subtitle={t("about.subtitle")}
         />
 
         <section className="w-100">
@@ -28,7 +30,7 @@ function Aboutme() {
             </Col>
             <Col md={6} xs={12}>
               <div className="description">
-                <h3>My Skills</h3>
+                <h3>{t("about.skills")}</h3>
                 <SkillsMarquee />
               </div>
             </Col>

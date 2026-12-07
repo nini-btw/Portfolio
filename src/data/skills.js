@@ -21,10 +21,11 @@ export const skills = [
   // Backend
   { name: 'Node.js', category: 'backend' },
   { name: 'Express', category: 'backend' },
-  { name: 'Nest.js', category: 'backend' },
+  { name: 'NestJS', category: 'backend' },
   { name: 'MongoDB', category: 'backend' },
   { name: 'PostgreSQL', category: 'backend' },
   { name: 'Drizzle ORM', category: 'backend' },
+  { name: 'Prisma', category: 'backend' },
   { name: 'Supabase', category: 'backend' },
   { name: 'NextAuth.js', category: 'backend' },
   { name: 'REST API', category: 'backend' },
@@ -33,15 +34,20 @@ export const skills = [
   { name: 'Jest', category: 'testing' },
   { name: 'Vitest', category: 'testing' },
   { name: 'Playwright', category: 'testing' },
+  { name: 'Security audits', category: 'testing' },
+  { name: 'Technical SEO', category: 'testing' },
+  { name: 'AI SEO (GEO)', category: 'testing' },
   { name: 'Sentry', category: 'monitoring' },
 
   // Tooling
   { name: 'Git', category: 'tools' },
+  { name: 'Docker', category: 'tools' },
   { name: 'Vite', category: 'tools' },
   { name: 'Swagger / OpenAPI', category: 'tools' },
 
   // Design
   { name: 'UI/UX Design', category: 'design' },
+  { name: 'Figma', category: 'design' },
 
   // AI
   { name: 'AI Agents', category: 'ai' },

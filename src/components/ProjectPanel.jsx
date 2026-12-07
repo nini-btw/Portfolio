@@ -1,6 +1,7 @@
 import PropTypes from 'prop-types'
 import { motion, useReducedMotion } from 'framer-motion'
 import TechBadge from './subComponents/TechBadge'
+import { useLanguage } from '../i18n/LanguageContext'
 
 const containerVariants = {
   hidden: {},
@@ -25,6 +26,7 @@ const reducedItemVariants = {
 
 function ProjectPanel({ project, index, isActive, onOpen, onImageClick }) {
   const shouldReduceMotion = useReducedMotion()
+  const { t } = useLanguage()
   const cVariants = shouldReduceMotion ? reducedContainerVariants : containerVariants
   const iVariants = shouldReduceMotion ? reducedItemVariants : itemVariants
   const mediaVariants = shouldReduceMotion ? reducedItemVariants : imageVariants
@@ -43,7 +45,7 @@ function ProjectPanel({ project, index, isActive, onOpen, onImageClick }) {
       >
         <motion.div className="project-panel__info" variants={iVariants}>
           <motion.div className="project-panel__category" variants={iVariants}>
-            {project.category}
+            {t(`projects.categories.${project.category}`)}
           </motion.div>
           <motion.h3 className="project-panel__title" variants={iVariants}>
             {project.title}
@@ -65,7 +67,7 @@ function ProjectPanel({ project, index, isActive, onOpen, onImageClick }) {
                 className="project-panel__link"
                 onClick={(e) => e.stopPropagation()}
               >
-                Live ↗
+                {t('projects.live')}
               </a>
             )}
             {project.githubUrl && (
@@ -76,11 +78,11 @@ function ProjectPanel({ project, index, isActive, onOpen, onImageClick }) {
                 className="project-panel__link"
                 onClick={(e) => e.stopPropagation()}
               >
-                GitHub
+                {t('projects.github')}
               </a>
             )}
             <button className="project-panel__cta" onClick={() => onOpen(project)}>
-              Case study →
+              {t('projects.caseStudy')}
             </button>
           </motion.div>
         </motion.div>
@@ -91,7 +93,7 @@ function ProjectPanel({ project, index, isActive, onOpen, onImageClick }) {
           onClick={() => project.thumbnail && onImageClick(project)}
           role={project.thumbnail ? 'button' : undefined}
           tabIndex={project.thumbnail ? 0 : undefined}
-          aria-label={project.thumbnail ? `View ${project.title} screenshots full screen` : undefined}
+          aria-label={project.thumbnail ? t('projects.viewScreenshots', { title: project.title }) : undefined}
           onKeyDown={(e) => {
             if (project.thumbnail && (e.key === 'Enter' || e.key === ' ')) {
               e.preventDefault()
@@ -106,7 +108,7 @@ function ProjectPanel({ project, index, isActive, onOpen, onImageClick }) {
               {project.title.charAt(0)}
             </div>
           )}
-          {project.featured && <span className="project-panel__featured">Featured</span>}
+          {project.featured && <span className="project-panel__featured">{t('projects.featured')}</span>}
         </motion.div>
       </motion.div>
     </div>

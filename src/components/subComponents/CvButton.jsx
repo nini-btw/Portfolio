@@ -1,13 +1,14 @@
 import { motion } from 'framer-motion'
 import FileDownloadIcon from '@mui/icons-material/FileDownload'
+import { useLanguage } from '../../i18n/LanguageContext'
 import '../../stylesheets/subStyle/cvButton.sass'
 
 export default function CvButton() {
+  const { lang, t } = useLanguage()
   return (
     <motion.a
-      href="./cv.pdf"
-      target="_blank"
-      rel="noopener noreferrer"
+      href={`/cv/cv-${lang}.pdf`}
+      download={`Denideni_Mohammed_CV_${lang.toUpperCase()}.pdf`}
       className="cv-button"
       whileHover={{ scale: 1.05, y: -3 }}
       whileTap={{ scale: 0.97 }}
@@ -15,7 +16,7 @@ export default function CvButton() {
     >
       <span className="cv-button__shine" aria-hidden="true" />
       <FileDownloadIcon className="cv-button__icon" fontSize="small" />
-      <span>Download CV</span>
+      <span>{t('hero.cv')}</span>
     </motion.a>
   )
 }

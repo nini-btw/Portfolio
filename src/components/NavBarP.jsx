@@ -2,6 +2,8 @@ import { useEffect, useState } from "react";
 import { HashLink } from "react-router-hash-link";
 import "../stylesheets/navS.sass";
 import logo from "../../public/images/logo.svg";
+import { useLanguage } from "../i18n/LanguageContext";
+import { LANGUAGES } from "../i18n/languages";
 
 const SECTION_IDS = ["home", "aboutMe", "project", "contact"];
 
@@ -47,20 +49,38 @@ function closeMobileMenu() {
 
 function NavBarP() {
   const activeId = useActiveSection();
+  const { lang, setLang, t } = useLanguage();
 
   const navLinks = [
-    { id: "home", to: "/#home", label: "Home" },
-    { id: "aboutMe", to: "/#aboutMe", label: "About Me" },
-    { id: "project", to: "/#project", label: "Projects" },
-    { id: "contact", to: "/#contact", label: "Contact" },
+    { id: "home", to: "/#home", label: t("nav.home") },
+    { id: "aboutMe", to: "/#aboutMe", label: t("nav.about") },
+    { id: "project", to: "/#project", label: t("nav.projects") },
+    { id: "contact", to: "/#contact", label: t("nav.contact") },
   ];
+
+  const langSwitch = (
+    <div className="lang-switch" role="group" aria-label={t("nav.language")}>
+      {LANGUAGES.map((code) => (
+        <button
+          key={code}
+          type="button"
+          className={`lang-switch__btn ${lang === code ? "is-active" : ""}`}
+          aria-pressed={lang === code}
+          onClick={() => setLang(code)}
+        >
+          {code.toUpperCase()}
+        </button>
+      ))}
+    </div>
+  );
 
   return (
     <>
       <nav className="navbar navbar-expand-lg bg-body-tertiary fixed-top overflow-hidden">
         <a className="navbar-brand mb-4" href="#" id="navbar-logo">
-          <img id="logo" src={logo} alt="Logo" width="100" height="100" />
+          <img id="logo" src={logo} alt={t("nav.logo")} width="100" height="100" />
         </a>
+        <div className="lang-switch-wrap">{langSwitch}</div>
         <button
           className="navbar-toggler"
           type="button"

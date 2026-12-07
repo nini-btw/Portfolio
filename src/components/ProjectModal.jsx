@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react'
 import PropTypes from 'prop-types'
 import { motion } from 'framer-motion'
+import { useLanguage } from '../i18n/LanguageContext'
 import '../stylesheets/projectModalS.sass'
 
 const FOCUSABLE_SELECTOR =
@@ -9,6 +10,7 @@ const FOCUSABLE_SELECTOR =
 export default function ProjectModal({ project, onClose, onImageClick }) {
   const panelRef = useRef(null)
   const previouslyFocused = useRef(null)
+  const { t } = useLanguage()
 
   useEffect(() => {
     previouslyFocused.current = document.activeElement
@@ -65,11 +67,11 @@ export default function ProjectModal({ project, onClose, onImageClick }) {
           exit={{ opacity: 0, scale: 0.96, y: 12 }}
           transition={{ duration: 0.25, ease: 'easeOut' }}
         >
-          <button className="modal-close" onClick={onClose} aria-label="Close modal">✕</button>
+          <button className="modal-close" onClick={onClose} aria-label={t('modal.close')}>✕</button>
 
           <div className="modal-header">
             <div>
-              <span className="modal-category">{project.category}</span>
+              <span className="modal-category">{t(`projects.categories.${project.category}`)}</span>
               <h2 className="modal-title">{project.title}</h2>
               {(project.myRole || project.duration) && (
                 <div className="modal-badges">
@@ -81,12 +83,12 @@ export default function ProjectModal({ project, onClose, onImageClick }) {
             <div className="modal-links">
               {project.liveUrl && (
                 <a href={project.liveUrl} target="_blank" rel="noreferrer" className="modal-link modal-link--primary">
-                  Live demo ↗
+                  {t('modal.liveDemo')}
                 </a>
               )}
               {project.githubUrl && (
                 <a href={project.githubUrl} target="_blank" rel="noreferrer" className="modal-link">
-                  GitHub ↗
+                  {t('modal.github')}
                 </a>
               )}
             </div>
@@ -100,9 +102,9 @@ export default function ProjectModal({ project, onClose, onImageClick }) {
                   type="button"
                   className="modal-screenshot-btn"
                   onClick={() => onImageClick(i)}
-                  aria-label={`View ${project.title} screenshot ${i + 1} full screen`}
+                  aria-label={t('modal.viewScreenshot', { title: project.title, n: i + 1 })}
                 >
-                  <img src={url} alt={`${project.title} screenshot ${i + 1}`} className="modal-screenshot" />
+                  <img src={url} alt={t('modal.screenshotAlt', { title: project.title, n: i + 1 })} className="modal-screenshot" />
                 </button>
               ))}
             </div>
@@ -112,13 +114,13 @@ export default function ProjectModal({ project, onClose, onImageClick }) {
             <div className={`modal-split ${project.problem && project.outcome ? 'modal-split--both' : ''}`}>
               {project.problem && (
                 <div className="modal-split__col">
-                  <h4 className="modal-section__title">Problem</h4>
+                  <h4 className="modal-section__title">{t('modal.problem')}</h4>
                   <p className="modal-section__text">{project.problem}</p>
                 </div>
               )}
               {project.outcome && (
                 <div className="modal-split__col">
-                  <h4 className="modal-section__title">Solution</h4>
+                  <h4 className="modal-section__title">{t('modal.solution')}</h4>
                   <p className="modal-section__text">{project.outcome}</p>
                 </div>
               )}
@@ -127,7 +129,7 @@ export default function ProjectModal({ project, onClose, onImageClick }) {
 
           {project.techStack && project.techStack.length > 0 && (
             <div className="modal-section">
-              <h4 className="modal-section__title">Tech stack</h4>
+              <h4 className="modal-section__title">{t('modal.stack')}</h4>
               <div className="modal-stack">
                 {project.techStack.map((tech) => (
                   <span key={tech} className="modal-tech">{tech}</span>

@@ -165,3 +165,50 @@
     &:nth-child(3)
         bottom: 50%
         transform: translateY(50%) rotate(-45deg)
+
+// EN | FR language switch. Sits outside the collapse so it stays reachable
+// on mobile without opening the menu; on desktop `order` pushes it after
+// the nav links.
+.lang-switch-wrap
+    display: flex
+    align-items: center
+    order: 3
+    margin-left: 1.5rem
+    position: relative
+    z-index: variables.$z-fab
+    @media (max-width: variables.$breakpoint-lg)
+        order: 0
+        margin-left: auto
+        margin-right: 1rem
+
+.lang-switch
+    display: inline-flex
+    border: 1.5px solid rgba(0, 98, 185, 0.25)
+    border-radius: 999px
+    padding: 2px
+    background-color: variables.$background-color
+
+.lang-switch__btn
+    border: none
+    background: transparent
+    font-size: 1.3rem
+    font-weight: 700
+    letter-spacing: 1px
+    color: #555
+    padding: 0.5rem 1.1rem
+    border-radius: 999px
+    cursor: pointer
+    transition: background-color .2s ease, color .2s ease
+    &:hover
+        color: variables.$primary-color
+    &:focus-visible
+        outline: 2px solid variables.$primary-color
+        outline-offset: 2px
+    &.is-active
+        background-color: variables.$primary-color
+        color: #fff
+
+// The toggler's own `margin-left: auto` would otherwise split the free space
+// with the switch's, leaving a gap between them.
+.lang-switch-wrap + .navbar-toggler
+    margin-left: 0
